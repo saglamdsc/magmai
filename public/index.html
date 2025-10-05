@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Builder App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="site-title">Builder App</h1>
+    </header>
+
+    <main class="content-wrap">
+      <section class="intro-panel">
+        <h2 class="panel-title">App is running</h2>
+        <p class="panel-description">This minimal setup serves static content on port 3000.</p>
+        <button id="action-btn" class="primary-button" type="button">Click me</button>
+        <p id="status-text" class="status-text" aria-live="polite">Waiting for interaction…</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="health-link" href="/health" target="_blank" rel="noopener noreferrer">Health check</a>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('action-btn');
+      const status = document.getElementById('status-text');
+      btn.addEventListener('click', () => {
+        const now = new Date().toLocaleTimeString();
+        status.textContent = `Button clicked at ${now}`;
+      });
+    </script>
+  </body>
+</html>
